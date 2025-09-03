@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find Missing Number</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; background: #f0fff9; }
+    .container { background: #fff; padding: 20px; border-radius: 10px; width: 420px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
+    input, button { margin: 10px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #2196f3; color: white; cursor: pointer; }
+    button:hover { background: #1976d2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Find Missing Number</h2>
+    <input type="text" id="arrayInput" placeholder="Enter array (e.g. 1,2,4,5,6)">
+    <input type="number" id="nInput" placeholder="Enter n value">
+    <button onclick="findMissingNumber()">Find</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function findMissingNumber() {
+      let arr = document.getElementById("arrayInput").value.split(",").map(Number);
+      let n = parseInt(document.getElementById("nInput").value);
+
+      let expectedSum = (n * (n + 1)) / 2;
+      let actualSum = arr.reduce((a, b) => a + b, 0);
+      let missing = expectedSum - actualSum;
+
+      document.getElementById("result").innerText = `Missing Number: ${missing}`;
+    }
+  </script>
+</body>
+</html>
